@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-29",
+  "tr": {
+    "title": "ArcFall 1.0'a hoş geldin",
+    "intro": "Bağlantıyı yapıştır; ArcFall başlığı ve küçük resmi getirsin, seçtiğin gibi indirsin. İşte ilk sürümde seni bekleyenler.",
+    "highlights": [
+      {
+        "icon": "bolt",
+        "title": "Hafif ve kendi kurulumuyla",
+        "text": "Küçük bir kurulum, hızlı bir açılış. Kurmak, güncellemek ve kaldırmak tek pencereden; güncellerken indirmelerin ve ayarların yerinde kalır."
+      },
+      {
+        "icon": "download",
+        "title": "Araçlarını kendi kurar",
+        "text": "yt-dlp, ffmpeg ya da Deno eksikse ArcFall sana sorup resmi kaynaklarından indirir ve doğruluğunu kontrol eder."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Format sor",
+        "text": "Adres çubuğundaki ☰ düğmesiyle bağlantının bütün formatlarını gör: video ile sesi ayrı ya da tek parça seç, toplam boyutu gör, öyle indir. Seçtiğin kalite yoksa kartta Format seç düğmesi çıkar."
+      },
+      {
+        "icon": "wrench",
+        "title": "Parça seç, TV'de oynasın",
+        "text": "✂ düğmesiyle yalnız istediğin bölümleri ya da zaman aralıklarını ayrı dosyalar olarak indir. TV'de oynasın açıkken video her TV'nin açabildiği H.264 + AAC MP4 olarak iner."
+      },
+      {
+        "icon": "star",
+        "title": "Kanal takibi",
+        "text": "Takip ettiğin kanalların yeni videoları, ArcFall açıkken ya da tepsideyken, kanalın profiliyle kendiliğinden iner. Wifi düğmesinden kanal ekle, ne sıklıkla bakılacağını seç."
+      },
+      {
+        "icon": "bolt",
+        "title": "Zamanlayıcılar",
+        "text": "Kronometreden indirmeleri bir kez belli bir saatte ya da her gün seçtiğin saatlerde (ör. gece 01:00–07:00) başlat. İndirmeler bitince ya da bir süre sonra bilgisayarı uyut veya kapat."
+      },
+      {
+        "icon": "wrench",
+        "title": "Dosya adını sen kur",
+        "text": "Dosya adını haplarla kur: yt-dlp'nin bütün alanları, ayırıcılar, boş alan için yedekler ve hazır örnekler (Müzik, Dizi, Oynatma listesi…). Uzman seviyesinde şablonu elle de yazabilirsin."
+      },
+      {
+        "icon": "shield",
+        "title": "Uzman ayarları, güvende",
+        "text": "Uzman seviyesinde yt-dlp'nin ince ayarları ve İndirmeden dene. Şifreler bu bilgisayarda Windows hesabına bağlı olarak şifrelenir; tehlikeli ayarlar ancak Windows'un onay penceresinde değerini görüp onaylayınca kaydedilir."
+      },
+      {
+        "icon": "home",
+        "title": "Firuze ve takvim süsleri",
+        "text": "Firuze renkler ve taşa oyulmuş Türük harfleri. Kışın kar, özel günlerde günün rengi ve sözleri, indirme bitince kıvılcım; Gelişmiş seviyede her süsü Ayarlar → Uygulama'dan tek tek kapatabilirsin."
+      }
+    ],
+    "fixes": []
+  },
+  "en": {
+    "title": "Welcome to ArcFall 1.0",
+    "intro": "Paste a link; ArcFall fetches its title and thumbnail and downloads it the way you choose. Here is what the first version brings you.",
+    "highlights": [
+      {
+        "icon": "bolt",
+        "title": "Light, with its own installer",
+        "text": "A small install and a quick start. Install, update and uninstall from one window; your downloads and settings stay where they are when you update."
+      },
+      {
+        "icon": "download",
+        "title": "Sets up its own tools",
+        "text": "If yt-dlp, ffmpeg or Deno is missing, ArcFall asks you, downloads it from its official source and checks that it is genuine."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Ask for format",
+        "text": "The ☰ button in the address bar lists every format of the link: pick video and audio separately or as one, see the total size, then download. If the chosen quality is missing, the card offers a Pick a format button."
+      },
+      {
+        "icon": "wrench",
+        "title": "Choose parts, play on any TV",
+        "text": "The ✂ button downloads only the chapters or time ranges you want, each as its own file. With Play on any TV on, videos come as H.264 + AAC MP4 that every TV can open."
+      },
+      {
+        "icon": "star",
+        "title": "Channel follow",
+        "text": "New videos from the channels you follow download by themselves with the channel's profile while ArcFall is open or in the tray. Add channels from the Wi-Fi button and pick how often to check."
+      },
+      {
+        "icon": "bolt",
+        "title": "Timers",
+        "text": "From the stopwatch, start downloads once at a set time or every day within the hours you pick (e.g. 01:00–07:00 at night). Put the computer to sleep or shut it down when downloads finish or after a while."
+      },
+      {
+        "icon": "wrench",
+        "title": "Build your file names",
+        "text": "Build file names from pills: every yt-dlp field, separators, fallbacks for empty fields and ready-made examples (Music, Series, Playlist…). At the Expert level you can also write the template by hand."
+      },
+      {
+        "icon": "shield",
+        "title": "Expert settings, kept safe",
+        "text": "At the Expert level: yt-dlp's fine-grained options and Try without downloading. Passwords are encrypted for your Windows account on this computer; risky settings are saved only after you see their value in Windows' own confirmation window and approve."
+      },
+      {
+        "icon": "home",
+        "title": "Turquoise and seasonal touches",
+        "text": "Turquoise colours and Old Turkic letters carved in stone. Snow in winter, the day's colour and words on special days, a spark when a download finishes; at the Advanced level, turn each one off in Settings → App."
+      }
+    ],
+    "fixes": []
+  }
+}

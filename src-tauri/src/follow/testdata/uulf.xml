@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCBR8-60-B28hp2BmDPdntcQ"/>
+ <id>yt:channel:BR8-60-B28hp2BmDPdntcQ</id>
+ <yt:channelId>BR8-60-B28hp2BmDPdntcQ</yt:channelId>
+ <title>YouTube</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ"/>
+ <author>
+  <name>YouTube</name>
+  <uri>https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ</uri>
+ </author>
+ <entry>
+  <id>yt:video:hbVNV68LKy4</id>
+  <yt:videoId>hbVNV68LKy4</yt:videoId>
+  <yt:channelId>UCBR8-60-B28hp2BmDPdntcQ</yt:channelId>
+  <title>take to the skies &amp; &quot;more&quot; with @MichelleKhare</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/hbVNV68LKy4"/>
+  <author>
+   <name>YouTube</name>
+   <uri>https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ</uri>
+  </author>
+  <published>2026-12-27T16:00:27+00:00</published>
+  <updated>2026-12-27T16:48:28+00:00</updated>
+  <media:group>
+   <media:title>take to the skies with @MichelleKhare</media:title>
+   <media:content url="https://www.youtube.com/v/hbVNV68LKy4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/hbVNV68LKy4/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="234" average="5.00" min="1" max="5"/>
+    <media:statistics views="16499"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:09AECdjuZW0</id>
+  <yt:videoId>09AECdjuZW0</yt:videoId>
+  <yt:channelId>UCBR8-60-B28hp2BmDPdntcQ</yt:channelId>
+  <title>your youtube adventure is loading… @maddiwinter #YouTubePartner</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/09AECdjuZW0"/>
+  <author>
+   <name>YouTube</name>
+   <uri>https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ</uri>
+  </author>
+  <published>2026-12-26T18:00:40+00:00</published>
+  <updated>2026-12-26T22:59:48+00:00</updated>
+  <media:group>
+   <media:title>your youtube adventure is loading… @maddiwinter #YouTubePartner</media:title>
+   <media:content url="https://www.youtube.com/v/09AECdjuZW0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/09AECdjuZW0/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="607" average="5.00" min="1" max="5"/>
+    <media:statistics views="31114"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:0HCad9I0hag</id>
+  <yt:videoId>0HCad9I0hag</yt:videoId>
+  <yt:channelId>UCBR8-60-B28hp2BmDPdntcQ</yt:channelId>
+  <title>sometimes you just need a little paws to relax @Littlemanyu_</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/0HCad9I0hag"/>
+  <author>
+   <name>YouTube</name>
+   <uri>https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ</uri>
+  </author>
+  <published>2026-12-25T14:00:44+00:00</published>
+  <updated>2026-12-25T14:04:17+00:00</updated>
+  <media:group>
+   <media:title>sometimes you just need a little paws to relax @Littlemanyu_</media:title>
+   <media:content url="https://www.youtube.com/v/0HCad9I0hag?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/0HCad9I0hag/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="1292" average="5.00" min="1" max="5"/>
+    <media:statistics views="112783"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

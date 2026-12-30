@@ -1,0 +1,2 @@
+src-tauri/tests/fixtures/** -text
+crates/arcfall-core/tests/fixtures/** -text

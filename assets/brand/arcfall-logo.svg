@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!-- ArcFall logo: Prizma A, white A with a cobalt inner triangle on a turquoise-to-cobalt tile (Firuze palette). -->
+  <defs>
+    <linearGradient id="arcfall-tile" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45d3db"/>
+      <stop offset="0.5" stop-color="#2a7fd6"/>
+      <stop offset="1" stop-color="#121a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#arcfall-tile)"/>
+  <path fill="#ffffff" d="M256 96L408 408H326L294 338H218L186 408H104L256 96Z"/>
+  <polygon fill="#2366c2" points="256,286 220,206 292,206"/>
+</svg>

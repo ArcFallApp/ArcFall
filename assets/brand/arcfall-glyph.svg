@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- ArcFall glyph without the tile, for UI use: Prizma A with a cut-out inner triangle (fill follows currentColor). -->
+  <path fill-rule="evenodd" fill="currentColor"
+        d="M256 64L432 432H334L298 352H214L178 432H80L256 64ZM256 296L216 206H296L256 296Z"/>
+</svg>

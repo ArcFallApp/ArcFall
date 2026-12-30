@@ -1,0 +1,65 @@
+[package]
+name = "app"
+version = "1.0.0"
+description = "ArcFall — desktop downloader built on yt-dlp"
+authors = ["ArcFall contributors"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ArcFallApp/ArcFall"
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+# `tray-icon`: system tray (services/tray_service.rs).
+tauri = { version = "2.11.3", features = ["tray-icon"] }
+# Clipboard reads for the background clipboard watcher (services/clipboard_service.rs).
+# Used from Rust only — no JS permissions/capabilities are granted for it.
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-log = "2"
+# A second ArcFall start brings the running window forward instead of opening another process
+# (main.rs). Two processes would each hold their own copy of secrets.json and overwrite each other.
+tauri-plugin-single-instance = "2"
+once_cell = "1.21.4"
+url = "2"
+# Line parsing in `download/progress_parser.rs` and `download/output_resolver.rs` (legacy
+# `[download] NN%` progress lines, yt-dlp output-path hint lines) needs real patterns, not
+# plain string matching.
+regex = "1"
+# Direct dependency (tauri also pulls it in) for `tokio::sync::oneshot`, used by the download
+# manager actor's per-command reply channels (`src/download/manager.rs`); `tauri::async_runtime`
+# re-exports `mpsc`/`Mutex`/`RwLock`/`spawn` but not `oneshot`. Features are listed explicitly:
+# - sync: oneshot and mpsc (used directly so `DownloadManagerHandle` holds a `tokio::sync::mpsc::Sender`).
+# - rt, macros: `#[tokio::test]` for the actor tests.
+# - process, time, io-util: spawning yt-dlp, timeouts/retries, reading its output line by line.
+tokio = { version = "1", features = ["sync", "rt", "macros", "process", "time", "io-util"] }
+# Channel follow reads YouTube's channel feeds (follow/rss.rs). Same version as arcfall-core: no new crate.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+# Random download ids (`download/manager.rs`, `QueueDownload` without an id). Already in Cargo.lock
+# through tauri; this only adds the direct dependency edge.
+uuid = { version = "1", features = ["v4"] }
+# Start schedule (services/start_schedule.rs): local wall-clock time. Cargo.lock already had chrono
+# 0.4.45 transitively; this only adds the dependency edge.
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+# Component bootstrap (yt-dlp, Deno, ffmpeg) and the ids shared with the installer.
+arcfall-core = { path = "../crates/arcfall-core" }
+# App update (services/app_update.rs): compare release tags with the running version. Cargo.lock
+# already pins semver 1.0.28 transitively.
+semver = "1"
+
+[dev-dependencies]
+winreg = "0.55"
+
+# DPAPI (CryptProtectData/CryptUnprotectData) for secrets.json (settings/secrets.rs). Same version
+# Cargo.lock already pins transitively. Win32_System_Power + Win32_Security + Win32_System_Threading: SetSuspendState and enabling SeShutdownPrivilege for "When done: Sleep" (services/power.rs).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Security", "Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Power", "Win32_System_Threading"] }

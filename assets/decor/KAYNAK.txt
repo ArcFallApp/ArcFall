@@ -1,0 +1,13 @@
+turuk-snow-thin.webp, turuk-snow-full.webp
+Türük taşının ince ve kalın kar başlıklı hâlleri (720x341). ArcFall için Blender ile üretildi
+(metaball kar). Projenin kendi çıktısıdır; deponun
+lisansıyla (GPL-3.0) dağıtılır. Taşın üst yüzü tablosu: scripts/decor/turuk_surface.py.
+
+special-elite-soz.woff2 (+ special-elite-LICENSE.txt)
+Special Elite yazı tipinin yalnız 29 Ekim/23 Nisan sözünün harfleri (fontTools pyftsubset).
+Kaynak: Google Fonts, Astigmatic; Apache License 2.0 (lisans metni yanındaki dosyada).
+
+ataturk-imza.svg
+Mustafa Kemal Atatürk imzası. Kaynak: https://commons.wikimedia.org/wiki/File:Signature_of_Mustafa_Kemal_Atat%C3%BCrk.svg (kamu malı).
+ataturk-imza-pen.json
+İmzanın vuruş orta çizgileri (yazılış sırasıyla, 13 vuruş); ArcFall için elle çıkarıldı, projenin kendi çıktısı (GPL-3.0).

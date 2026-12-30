@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Only what the frontend uses: app commands go through invoke(), and events need listen/unlisten. Everything else (window, menu, tray, image, path APIs from core:default) stays off.",
+  "windows": [
+    "main",
+    "log-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

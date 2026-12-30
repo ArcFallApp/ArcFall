@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+src-tauri/target/
+*.log
+.DS_Store
+
+# Cargo workspace build output
+/target/

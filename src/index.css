@@ -1,0 +1,345 @@
+@import "./theme.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour variables: theme.css */
+:root {
+  font-family: "Inter", "Roboto", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-root);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Terminal Scroll */
+.terminal-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 4px;
+}
+
+
+/* Scrollbar GENİŞLİĞİ */
+.terminal-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* TRACK */
+.terminal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* THUMB default state */
+.terminal-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  transition: background-color 0.5s ease; /* fade animation */
+}
+
+/* GÖRÜNÜR DURUM (hover veya showScroll=true) */
+.scroll-visible::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb-hover); /* görünür thumb */
+}
+
+/* FADING DURUMU (mouse çıktıktan 2 saniye sonrası) */
+.scroll-fade::-webkit-scrollbar-thumb {
+  background-color: transparent; /* görünmez ama alanı duruyor */
+}
+
+
+
+/* Firefox */
+html {
+  scrollbar-width: none;
+}
+
+body {
+  overflow-y: scroll; /* içerik taşınca scroll var ama bar görünmez */
+}
+
+body {
+  margin: 0;
+  background: var(--bg-root);
+  min-height: 100vh;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+input,
+textarea,
+select,
+button {
+  user-select: text;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+.animate-gradient {
+  animation: gradient-move 6s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Typography mapping
+   - Inter Regular: top menu (File, Downloads, Language, Tools), URL placeholder
+   - Inter Medium (500): URL input text, small labels near quality/actions
+   - Inter Semibold (600): “Click To Donate!” emphasis
+   - Roboto Regular (400): system-ish short labels (e.g., theme/settings near top right)
+   - Roboto Light (300): version info, footer/build meta
+*/
+.font-inter-regular { font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+.font-inter-medium { font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; }
+.font-inter-semibold { font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; }
+.font-roboto-regular { font-family: "Roboto", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+.font-roboto-light { font-family: "Roboto", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; }
+.font-handwrite { font-family: "Alex Brush", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.wave-bar {
+  position: relative;
+  overflow: hidden;
+}
+.wave-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 32px 32px;
+  animation: wave 1.2s linear infinite;
+  opacity: 0.35;
+}
+
+@keyframes wave {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 32px 0;
+  }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* terminal dropdown */
+@keyframes dropdown-open {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdown-open 160ms ease-out;
+}
+
+/* Sidebar gradient */
+
+@keyframes sidebarFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.sidebar-flow {
+  background: var(--grad-flow);
+  background-size: 100% 200%;
+  animation: sidebarFlow 2.2s linear infinite;
+}
+
+/* text */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ana gradyan text */
+.log-selected-bg {
+  background: rgba(255, 255, 255, 0.04); /* çok hafif highlight */
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-4px); }
+}
+.animate-fadeOut {
+  animation: fadeOut 0.18s ease-in forwards;
+}
+
+/* subtle icon bounce (used for terminal toolbar icons) */
+.icon-bounce {
+  animation: iconScale 0.28s cubic-bezier(.32,1.4,.48,1);
+}
+
+@keyframes iconScale {
+  0% {transform: scale(1.07);}
+  20% {transform: scale(.9);}
+  100% {transform: scale(1);}
+}
+
+
+.popover {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.popover::after {
+  content: "";
+  position: absolute;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  background: var(--arrow-bg, inherit);
+  left: var(--arrow-left);
+  transform: translateX(-50%) rotate(45deg);
+  z-index: 2;
+}
+
+.popover[data-placement^="bottom"]::after {
+  top: calc(var(--arrow-size) / -2);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.popover.popover-no-arrow::after {
+  display: none;
+}
+
+.popover[data-placement^="top"]::after {
+  bottom: calc(var(--arrow-size) / -2);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.text-gradient-animated {
+  background: var(--grad-text);
+  background-size: 200% 200%;
+  animation: gradientShift 3.5s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ArcFall loader: the faded glyph fills with the accent from left to right. */
+@keyframes arcfall-loader-fill {
+  0% { clip-path: inset(0 100% 0 0); }
+  85%, 100% { clip-path: inset(0 0 0 0); }
+}
+.arcfall-loader-fill {
+  animation: arcfall-loader-fill 2.4s ease-in-out infinite;
+}
+
+/* Reduce motion: the endless animations stop for Windows' "Show animations" off and for the
+   app's own Reduce motion setting (useReduceMotionClass puts .reduce-motion on <html>).
+   reduceMotionGuard.test.ts checks every endless animation is listed here, in both places. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient,
+  .wave-bar::after,
+  .sidebar-flow,
+  .text-gradient-animated,
+  .arcfall-loader-fill {
+    animation: none;
+  }
+  .arcfall-loader-fill {
+    clip-path: inset(0 50% 0 0);
+  }
+}
+:root.reduce-motion .animate-gradient,
+:root.reduce-motion .wave-bar::after,
+:root.reduce-motion .sidebar-flow,
+:root.reduce-motion .text-gradient-animated,
+:root.reduce-motion .arcfall-loader-fill {
+  animation: none;
+}
+:root.reduce-motion .arcfall-loader-fill {
+  clip-path: inset(0 50% 0 0);
+}

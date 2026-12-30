@@ -1,0 +1,117 @@
+/* All interface colours live here (the app and the installer import this file).
+   Tune the palette in this file only.
+   Variables with an "-rgb" triple are used with alpha: rgb(var(--x-rgb) / 0.4). */
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg-root: #121011;
+  --bg-deep-rgb: 14 12 13;
+  --bg-deep: rgb(var(--bg-deep-rgb));
+  --bg-field: #171415;
+  --bg-card: #1e1b1b;
+  --bg-raised: #262222;
+  --bg-strong: #403938;
+  --bg-light: #f2eee8;
+
+  /* lines */
+  --line-soft: #241f1f;
+  --line: #2f2a29;
+  --line-strong: #3a3433;
+  --scroll-thumb: #3d3635;
+  --scroll-thumb-hover: #4d4544;
+
+  /* text */
+  --text-strong: #f8f5f0;
+  --text-primary: #f2eee8;
+  --text-menu: #d9d3cb;
+  --text-icon: #aaa29a;
+  --text-muted: #948b84;
+  --text-faint: #746b65;
+  --text-inverse: #121011;
+
+  /* Tailwind greys (gray-*, zinc-*) as rgb triples */
+  --gray-100: 244 241 236;
+  --gray-200: 230 225 218;
+  --gray-300: 217 211 203;
+  --gray-400: 170 162 154;
+  --gray-500: 120 111 104;
+  --gray-600: 82 75 70;
+  --zinc-100: 244 241 236;
+  --zinc-300: 214 207 199;
+  --zinc-400: 166 158 150;
+  --zinc-800: 47 42 41;
+  --zinc-900: 30 27 27;
+  --zinc-950: 14 12 13;
+
+  /* accent */
+  --accent-rgb: 54 198 211;
+  --accent: rgb(var(--accent-rgb));
+  --accent-bright-rgb: 99 216 226;
+  --accent-bright: rgb(var(--accent-bright-rgb));
+  --accent-fill: #1a7d93;
+  --accent-fill-hover: #1f8fa8;
+  --accent-text: #7fdde6;
+  --accent-2: #3d7fe0;
+  --accent-3: #9be7ee;
+  --grad-top: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  --grad-progress: linear-gradient(90deg, var(--accent), var(--accent-2));
+  --grad-flow: linear-gradient(var(--accent-2), var(--accent), var(--accent-2));
+  --grad-text: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3), var(--accent-2));
+
+  /* file-name box groups (pill fill 15%, edge 20%); all above 7:1 on --bg-root */
+  --group-common-rgb: var(--accent-rgb);
+  --group-common: var(--accent);
+  --group-general-rgb: 72 214 160;
+  --group-general: rgb(var(--group-general-rgb));
+  --group-playlist-rgb: 172 148 250;
+  --group-playlist: rgb(var(--group-playlist-rgb));
+  --group-chapter-rgb: 250 154 76;
+  --group-chapter: rgb(var(--group-chapter-rgb));
+  --group-episode-rgb: 242 124 186;
+  --group-episode: rgb(var(--group-episode-rgb));
+  --group-track-rgb: 92 186 250;
+  --group-track: rgb(var(--group-track-rgb));
+  --group-section-rgb: 240 204 64;
+  --group-section: rgb(var(--group-section-rgb));
+  --group-sep-rgb: 170 162 154;
+  --group-sep: rgb(var(--group-sep-rgb));
+
+  /* status */
+  --ok-rgb: 61 213 152;
+  --ok: rgb(var(--ok-rgb));
+  --state-ok: #22c55e;
+  --warn-rgb: 252 191 73;
+  --warn: rgb(var(--warn-rgb));
+  --state-pause: #f59e0b;
+  --warn-soft: #f5dca0;
+  --warn-line: #7a6a3a;
+  --warn-bg: #33230c;
+  /* The top-bar timer's last 60 seconds. */
+  --timer-warn: #e0a43d;
+  --err-rgb: 255 92 108;
+  --err: rgb(var(--err-rgb));
+  --err-text-rgb: 255 122 138;
+  --err-text: rgb(var(--err-text-rgb));
+  --err-soft: #ffd0d6;
+  --err-muted: #e8a39d;
+  --err-strong: #d84a50;
+  --err-fill: #c9304a;
+  --state-err: #b3261e;
+  --err-line: #5d202b;
+  --err-bg: #2a1214;
+  --info-rgb: 180 160 255;
+  --info: rgb(var(--info-rgb));
+  --state-info: #8b74f0;
+
+  /* labels and decoration */
+  --tag-flag-a: #1f8fa8;
+  --tag-flag-b: #3d7fe0;
+  --tag-advanced: #4fb3c2;
+  --tag-expert: #e0a030;
+  --tag-all: #6f82e8;
+  --deco-1: var(--accent-text);
+  --deco-2: #3d7fe0;
+  --deco-3: var(--info);
+  --deco-4: var(--warn);
+}

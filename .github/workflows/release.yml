@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the tag against package.json and the release notes
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$v" != "$pkg" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $pkg"
+            exit 1
+          fi
+          if [ ! -f "releases/$v.json" ]; then
+            echo "::error::releases/$v.json is missing"
+            exit 1
+          fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Third-party actions are pinned to a commit; the comment names the ref it came from.
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - run: npm ci
+
+      # Nothing is published from a tag whose tests fail.
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: cargo test --workspace
+
+      - run: npm run build:setup
+
+      - name: Write the release notes
+        run: |
+          node -e "
+            const n = require('./releases/' + process.env.VERSION + '.json');
+            require('fs').writeFileSync('release-notes.md', '## ' + n.en.title + '\n\n' + n.en.intro + '\n');
+          "
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir=target/release/setup
+          # A version like 1.1.0-beta.1 is published as a prerelease, so
+          # GitHub keeps the last stable release as "latest" for the app.
+          pre=()
+          case "$VERSION" in *-*) pre=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            "$dir/ArcFall-Setup-$VERSION.exe" \
+            "$dir/ArcFall-Setup-$VERSION.exe.sha256" \
+            "$dir/ArcFall-$VERSION.json" \
+            --title "ArcFall $VERSION" \
+            --notes-file release-notes.md \
+            "${pre[@]}"

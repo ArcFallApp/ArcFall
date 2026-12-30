@@ -1,0 +1,51 @@
+{
+  "name": "arcfall",
+  "version": "1.0.0",
+  "description": "ArcFall — desktop downloader built on yt-dlp (Tauri + React).",
+  "type": "module",
+  "author": "ArcFall contributors",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "npm run build:setup",
+    "dev:renderer": "vite dev",
+    "build:renderer": "vite build",
+    "dev:tauri": "tauri dev",
+    "build:tauri": "tauri build",
+    "build:setup": "node scripts/build-setup.mjs",
+    "test": "vitest run && vitest run -c installer/vite.config.ts",
+    "lint": "echo \"lint step intentionally minimal\"",
+    "dev:setup": "node scripts/dev-setup.mjs",
+    "build:setup-ui": "vite build -c installer/vite.config.ts",
+    "dev:setup-ui": "vite -c installer/vite.config.ts"
+  },
+  "dependencies": {
+    "@fontsource/alex-brush": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.344.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zod": "^4.1.13",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/cli": "^2.11.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^7.2.6",
+    "vitest": "^4.1.12"
+  }
+}

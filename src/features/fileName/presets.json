@@ -1,0 +1,8 @@
+[
+  {"key": "simple", "fileName": [{"kind": "field", "field": "title"}]},
+  {"key": "titleId", "fileName": [{"kind": "field", "field": "title"}, {"kind": "sep", "sep": "bracketOpen"}, {"kind": "field", "field": "id"}, {"kind": "sep", "sep": "bracketClose"}]},
+  {"key": "byChannel", "fileName": [{"kind": "field", "field": "uploader", "mods": {"folder": true}}, {"kind": "field", "field": "upload_date", "mods": {"dateFormat": "ymd-dash"}}, {"kind": "sep", "sep": "dash"}, {"kind": "field", "field": "title"}]},
+  {"key": "playlist", "fileName": [{"kind": "field", "field": "playlist_title", "mods": {"folder": true}}, {"kind": "field", "field": "playlist_index", "mods": {"padding": 2}}, {"kind": "sep", "sep": "dash"}, {"kind": "field", "field": "title"}]},
+  {"key": "music", "fileName": [{"kind": "field", "field": "artist", "mods": {"folder": true, "altField": "uploader"}}, {"kind": "field", "field": "album", "mods": {"folder": true}}, {"kind": "field", "field": "track_number", "mods": {"padding": 2}}, {"kind": "sep", "sep": "dash"}, {"kind": "field", "field": "track", "mods": {"altField": "title"}}]},
+  {"key": "series", "fileName": [{"kind": "field", "field": "series", "mods": {"folder": true, "altField": "uploader"}}, {"kind": "text", "text": "Season "}, {"kind": "field", "field": "season_number", "mods": {"folder": true, "padding": 2}}, {"kind": "text", "text": "S"}, {"kind": "field", "field": "season_number", "mods": {"padding": 2}}, {"kind": "text", "text": "E"}, {"kind": "field", "field": "episode_number", "mods": {"padding": 2}}, {"kind": "sep", "sep": "dash"}, {"kind": "field", "field": "title"}]}
+]
