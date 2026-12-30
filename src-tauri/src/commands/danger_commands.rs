@@ -131,7 +131,8 @@ pub fn confirm_text(language: &str, items: &[(String, DangerField, Value)]) -> C
 #[derive(Serialize, Debug)]
 #[serde(tag = "outcome", rename_all = "camelCase")]
 pub enum DangerOutcome {
-    Saved { view: SettingsView },
+    // Boxed: the settings view is large and the other outcome is empty.
+    Saved { view: Box<SettingsView> },
     Cancelled,
 }
 
@@ -170,7 +171,7 @@ where
         Ok(())
     })
     .await?;
-    Ok(DangerOutcome::Saved { view })
+    Ok(DangerOutcome::Saved { view: Box::new(view) })
 }
 
 /// Shows the native Yes/Cancel window parented to `window` and waits for the answer; closing the

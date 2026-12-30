@@ -514,7 +514,7 @@ fn find_downloaded_file_inner(
                 continue;
             };
             let mtime = mtime_ms(&meta);
-            if mtime >= floor && newest_recent.as_ref().map_or(true, |(_, m)| mtime > *m) {
+            if mtime >= floor && newest_recent.as_ref().is_none_or(|(_, m)| mtime > *m) {
                 newest_recent = Some((path.to_string_lossy().into_owned(), mtime));
             }
         }

@@ -5,7 +5,7 @@ description = "ArcFall installer, updater and uninstaller"
 authors = ["ArcFall contributors"]
 license = "GPL-3.0-or-later"
 edition = "2021"
-rust-version = "1.77.2"
+rust-version = "1.89"
 
 [build-dependencies]
 zstd = "0.13"

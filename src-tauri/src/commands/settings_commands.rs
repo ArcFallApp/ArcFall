@@ -699,7 +699,7 @@ where
     if result.is_err() {
         pending.put_back(taken);
     }
-    result.map(|view| DangerOutcome::Saved { view })
+    result.map(|view| DangerOutcome::Saved { view: Box::new(view) })
 }
 
 // ---- Tauri commands -------------------------------------------------------------------------
@@ -1689,7 +1689,7 @@ mod tests {
     ) -> Result<SettingsView, String> {
         let gate = ConfirmGate::default();
         match confirm_import_impl(store, lock, secrets, &gate, pending, token, &[], now, |_| async { unreachable!("nothing was ticked") }).await? {
-            DangerOutcome::Saved { view } => Ok(view),
+            DangerOutcome::Saved { view } => Ok(*view),
             DangerOutcome::Cancelled => unreachable!("nothing was asked"),
         }
     }

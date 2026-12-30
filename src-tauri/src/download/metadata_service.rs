@@ -657,8 +657,7 @@ fn last_error_line(stderr: &[u8]) -> Option<String> {
     String::from_utf8_lossy(stderr)
         .lines()
         .map(str::trim)
-        .filter(|l| l.starts_with("ERROR:"))
-        .last()
+        .rfind(|l| l.starts_with("ERROR:"))
         .map(str::to_string)
 }
 

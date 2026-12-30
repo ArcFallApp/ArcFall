@@ -4128,7 +4128,7 @@ mod tests {
         seed_retry(&mut a, "j1", now_ms(), 2000);
         a.meta_retries.get_mut("j1").unwrap().timer_token = Some(7);
         cancel(&mut a, "j1").await;
-        assert!(a.meta_retries.get("j1").map_or(true, |r| r.timer_token.is_none()));
+        assert!(a.meta_retries.get("j1").is_none_or(|r| r.timer_token.is_none()));
     }
 
     // `meta_retries` entries must not outlive their job.

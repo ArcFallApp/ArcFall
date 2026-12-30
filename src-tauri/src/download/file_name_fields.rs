@@ -24,6 +24,8 @@ pub struct FieldDef {
     pub key: String,
     /// The yt-dlp field expression (`uploader,channel` = the channel when there is no uploader).
     pub expr: String,
+    /// Read only by the tests that check the groups; the window reads it from the same file.
+    #[cfg(test)]
     pub group: String,
     #[serde(rename = "type")]
     pub kind: FieldKind,

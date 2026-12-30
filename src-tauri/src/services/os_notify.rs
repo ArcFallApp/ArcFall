@@ -58,7 +58,7 @@ impl NotifyGate {
     pub fn admit(&mut self, channel: &str, payload: &Value) -> bool {
         let id = payload.get("id").and_then(Value::as_str);
         match channel {
-            "download:complete" | "download:error" => id.map_or(true, |id| self.notified.insert(id.to_string())),
+            "download:complete" | "download:error" => id.is_none_or(|id| self.notified.insert(id.to_string())),
             "download:status" => {
                 let new_run = matches!(payload.get("status").and_then(Value::as_str), Some("metadata" | "queued" | "started"));
                 if let (true, Some(id)) = (new_run, id) {

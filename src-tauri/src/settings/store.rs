@@ -234,7 +234,7 @@ pub fn load_or_migrate(root: &Value) -> (SettingsData, bool) {
 fn drops_something(old: &Value, kept: &Value) -> bool {
     match (old, kept) {
         (Value::Object(o), Value::Object(k)) => {
-            o.iter().any(|(key, v)| k.get(key).map_or(true, |kv| drops_something(v, kv)))
+            o.iter().any(|(key, v)| k.get(key).is_none_or(|kv| drops_something(v, kv)))
         }
         (Value::Array(o), Value::Array(k)) => {
             o.len() != k.len() || o.iter().zip(k).any(|(a, b)| drops_something(a, b))

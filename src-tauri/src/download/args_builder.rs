@@ -338,7 +338,7 @@ fn audio_only(o: &crate::download::state::DownloadOptions) -> bool {
 
 /// Recode/remux run with a chosen format only when the window's convert switch is on.
 fn converts(o: &crate::download::state::DownloadOptions) -> bool {
-    !audio_only(o) && o.format_override.as_ref().map_or(true, |c| c.convert)
+    !audio_only(o) && o.format_override.as_ref().is_none_or(|c| c.convert)
 }
 
 /// A chapter title as an anchored Python regex: a backslash before every ASCII character that is

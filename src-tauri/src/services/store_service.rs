@@ -727,7 +727,7 @@ fn valid_preference(key: &str, value: &Value) -> bool {
 /// Whether the yt-dlp update check should run: never checked, or the last success is at least 30
 /// days old.
 pub fn update_check_due(last_ms: Option<u64>, now_ms: u64) -> bool {
-    last_ms.map_or(true, |last| now_ms.saturating_sub(last) >= UPDATE_CHECK_INTERVAL_MS)
+    last_ms.is_none_or(|last| now_ms.saturating_sub(last) >= UPDATE_CHECK_INTERVAL_MS)
 }
 
 /// The `dependencyUpdateCheckedAt` to keep after a check: only a successful lookup moves it.

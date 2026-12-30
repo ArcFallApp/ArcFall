@@ -150,7 +150,7 @@ fn parse_rule(raw: &Value) -> Option<UrlRule> {
 /// A rule's `enabled` from a file: missing means on (written before the field existed); anything
 /// but true/false means off, so a hand-edited value never switches a rule on by accident.
 pub fn parse_enabled(raw: &Value) -> bool {
-    raw.get("enabled").map_or(true, |v| v.as_bool().unwrap_or(false))
+    raw.get("enabled").is_none_or(|v| v.as_bool().unwrap_or(false))
 }
 
 /// Item by item: a broken rule is dropped, the others are kept.

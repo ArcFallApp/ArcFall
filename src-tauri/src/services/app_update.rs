@@ -15,7 +15,7 @@ pub const CHECK_INTERVAL_MS: u64 = 86_400_000;
 
 /// Whether the startup check should run: never checked, or the last success is a day old.
 pub fn check_due(last_ms: Option<u64>, now_ms: u64) -> bool {
-    last_ms.map_or(true, |last| now_ms.saturating_sub(last) >= CHECK_INTERVAL_MS)
+    last_ms.is_none_or(|last| now_ms.saturating_sub(last) >= CHECK_INTERVAL_MS)
 }
 
 /// Where the setup is downloaded to: `%TEMP%\arcfall-update`.

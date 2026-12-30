@@ -34,6 +34,7 @@ pub enum SepKey {
 }
 
 impl SepKey {
+    #[cfg(test)]
     pub const ALL: [SepKey; 9] = [
         SepKey::Dash,
         SepKey::Underscore,
@@ -77,6 +78,7 @@ pub enum DateFormatKey {
 }
 
 impl DateFormatKey {
+    #[cfg(test)]
     pub const ALL: [DateFormatKey; 9] = [
         DateFormatKey::YmdDash,
         DateFormatKey::Ymd,
@@ -555,7 +557,7 @@ mod tests {
             ]
         );
         let ok = fm("title", Mods { max_length: Some(500), sanitize: true, ascii_only: true, ..Mods::default() });
-        assert_eq!(normalize_sections(&[ok.clone()]), vec![ok]);
+        assert_eq!(normalize_sections(std::slice::from_ref(&ok)), vec![ok]);
         let pad = fm("view_count", Mods { padding: Some(10), ..Mods::default() });
         assert_eq!(normalize_sections(&[pad.clone(), f("title")]), vec![pad, f("title")]);
     }
