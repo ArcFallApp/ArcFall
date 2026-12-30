@@ -34,6 +34,16 @@ Bağlantıyı yapıştır, kaliteyi seç, gerisini ArcFall halletsin. [yt-dlp](h
 </tr>
 </table>
 
+## Neden ArcFall?
+
+yt-dlp çok güçlü ama komut satırında çalışır. ArcFall bu gücü, komut ezberlemeden kullanabileceğin bir pencereye taşır:
+
+- **Kurulumla uğraştırmaz.** yt-dlp, ffmpeg ve Deno'yu kendisi bulur; eksikse resmi kaynağından indirip doğrular.
+- **Ne indireceğini önceden görürsün.** Bağlantının sunduğu biçimleri ve boyutları indirmeden önce görür, yalnız
+  istediğin bölümleri alırsın.
+- **Sen başında değilken de çalışır.** İndirmeleri gece saatlerine bırak, kanalları takip et; işler bitince bilgisayar
+  uyusun ya da kapansın.
+
 ## Özellikler
 
 <table>
@@ -107,6 +117,16 @@ cargo test --workspace   # Rust testleri
 
 </details>
 
+## Bilinen sorunlar
+
+- **Yalnız Windows 10/11.** macOS ve Linux sürümü henüz yok.
+- **Kurulum dosyası kod imzalı değil**, bu yüzden Windows ilk çalıştırmada uyarı gösterir. Ne yapacağın SSS'de.
+- **1.0.0'da uygulamanın içindeki GitHub bağlantıları açılmıyor** (**Fikir mi, Sorun mu?**, **Yardım → Proje Sayfası**,
+  güncelleme penceresindeki sürüm notları). Bir sonraki sürümde düzeltildi.
+- **Kaldırma sonrası `%TEMP%` klasöründe boş bir `arcfall-uninstall-…` klasörü kalıyor.** Zararsız; bir sonraki sürümde düzeltildi.
+
+Başka bir sorun mu buldun ya da bir fikrin mi var? [Bir konu aç](https://github.com/ArcFallApp/ArcFall/issues/new/choose).
+
 ## SSS
 
 <details>
@@ -155,5 +175,5 @@ lisanslarına tabidir.
 <br>
 
 <div align="center">
-<sub><a href="https://github.com/mergenworks">mergenworks</a> tarafından Türkiye'de ❤️ ile yapıldı</sub>
+<sub>Geliştiren: <a href="https://github.com/mergenworks">mergenworks</a></sub>
 </div>

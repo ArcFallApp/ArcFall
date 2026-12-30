@@ -1,0 +1,44 @@
+name: 🐞 Bug / Hata
+description: Something doesn't work as it should. · Bir şey olması gerektiği gibi çalışmıyor.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! English or Turkish, both are fine.
+        Zaman ayırdığın için teşekkürler! Türkçe ya da İngilizce yazabilirsin.
+  - type: input
+    id: version
+    attributes:
+      label: ArcFall version · ArcFall sürümü
+      description: Help > About · Yardım > Hakkında
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version · Windows sürümü
+      placeholder: "Windows 11 24H2"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do? · Ne yaptın?
+      description: The steps that lead to the problem. A link to the video helps if it is public. · Sorunu ortaya çıkaran adımlar. Herkese açıksa videonun bağlantısı da işe yarar.
+      placeholder: |
+        1. Pasted a link · Bir bağlantı yapıştırdım
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect? · Ne oldu, ne bekliyordun?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message · Hata mesajı (optional · isteğe bağlı)
+      description: If ArcFall showed an error, paste it here. · ArcFall bir hata gösterdiyse buraya yapıştır.
+      render: text

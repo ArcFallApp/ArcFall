@@ -1,0 +1,16 @@
+name: 💡 Idea / Fikir
+description: Something that would make ArcFall better. · ArcFall'u daha iyi yapacak bir şey.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · Fikrin
+      description: What would you like ArcFall to do? · ArcFall'un ne yapmasını isterdin?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? · Neden?
+      description: What would it make easier for you? · Senin için neyi kolaylaştırır?

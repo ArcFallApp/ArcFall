@@ -34,6 +34,18 @@ Paste a link, pick a quality, done. A friendly face for [yt-dlp](https://github.
 </tr>
 </table>
 
+## Why ArcFall?
+
+yt-dlp is very powerful, but it lives on the command line. ArcFall puts that power in a window, no commands to
+remember:
+
+- **No setup chores.** It finds yt-dlp, ffmpeg and Deno; if one is missing, it downloads it from the official source and
+  verifies it.
+- **See what you get before you download.** Look at the formats and sizes a link really offers, and take only the
+  parts you want.
+- **Works while you're away.** Leave downloads for the night, follow channels, and let the computer sleep or shut down
+  when everything is done.
+
 ## Features
 
 <table>
@@ -107,6 +119,16 @@ cargo test --workspace   # Rust tests
 
 </details>
 
+## Known issues
+
+- **Windows 10/11 only.** There is no macOS or Linux version yet.
+- **The installer is not code-signed**, so Windows shows a warning the first time you run it. The FAQ says what to do.
+- **In 1.0.0 the GitHub links inside the app do not open** (**Idea or Bug?**, **Help → Project Page**, the release notes
+  link in the update window). Fixed in the next release.
+- **Uninstalling leaves an empty `arcfall-uninstall-…` folder in `%TEMP%`.** Harmless; fixed in the next release.
+
+Found something else, or have an idea? [Open an issue](https://github.com/ArcFallApp/ArcFall/issues/new/choose).
+
 ## FAQ
 
 <details>
@@ -155,5 +177,5 @@ releases and are covered by their own licenses.
 <br>
 
 <div align="center">
-<sub>Made with ❤️ in Türkiye by <a href="https://github.com/mergenworks">mergenworks</a></sub>
+<sub>Made by <a href="https://github.com/mergenworks">mergenworks</a></sub>
 </div>
