@@ -1,0 +1,34 @@
+{
+  "version": "1.0.1",
+  "date": "2026-12-30",
+  "tr": {
+    "title": "ArcFall 1.0.1",
+    "intro": "Küçük bir düzeltme sürümü: uygulamanın içindeki GitHub bağlantıları artık açılıyor, kaldırdıktan sonra da geride klasör kalmıyor.",
+    "highlights": [
+      {
+        "icon": "star",
+        "title": "Proje sayfası bir tık uzağında",
+        "text": "Yardım → Proje Sayfası, Ayarlar → Hakkında'daki Proje satırı ve Yenilikler penceresindeki Tüm sürümler bağlantısı ArcFall'ın GitHub sayfasını açar. Fikir mi, Sorun mu? düğmesi seni doğrudan konu açma sayfasına götürür."
+      }
+    ],
+    "fixes": [
+      "Uygulamanın içindeki GitHub bağlantıları (Fikir mi, Sorun mu?, Yardım → Proje Sayfası, güncelleme penceresindeki sürüm notları) tıklanınca açılmıyordu.",
+      "Kaldırdıktan sonra %TEMP% klasöründe boş bir arcfall-uninstall-… klasörü kalıyordu."
+    ]
+  },
+  "en": {
+    "title": "ArcFall 1.0.1",
+    "intro": "A small bug-fix release: the GitHub links inside the app open now, and uninstalling no longer leaves a folder behind.",
+    "highlights": [
+      {
+        "icon": "star",
+        "title": "The project page, one click away",
+        "text": "Help → Project Page, the Project row in Settings → About and the All releases link in What's new open ArcFall's GitHub page. Idea or Bug? takes you straight to the page for opening an issue."
+      }
+    ],
+    "fixes": [
+      "The GitHub links inside the app (Idea or Bug?, Help → Project Page, the release notes in the update window) did nothing when clicked.",
+      "Uninstalling left an empty arcfall-uninstall-… folder in %TEMP%."
+    ]
+  }
+}

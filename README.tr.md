@@ -121,9 +121,6 @@ cargo test --workspace   # Rust testleri
 
 - **Yalnız Windows 10/11.** macOS ve Linux sürümü henüz yok.
 - **Kurulum dosyası kod imzalı değil**, bu yüzden Windows ilk çalıştırmada uyarı gösterir. Ne yapacağın SSS'de.
-- **1.0.0'da uygulamanın içindeki GitHub bağlantıları açılmıyor** (**Fikir mi, Sorun mu?**, **Yardım → Proje Sayfası**,
-  güncelleme penceresindeki sürüm notları). Bir sonraki sürümde düzeltildi.
-- **Kaldırma sonrası `%TEMP%` klasöründe boş bir `arcfall-uninstall-…` klasörü kalıyor.** Zararsız; bir sonraki sürümde düzeltildi.
 
 Başka bir sorun mu buldun ya da bir fikrin mi var? [Bir konu aç](https://github.com/ArcFallApp/ArcFall/issues/new/choose).
 

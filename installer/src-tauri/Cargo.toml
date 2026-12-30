@@ -1,6 +1,6 @@
 [package]
 name = "arcfall-setup"
-version = "1.0.0"
+version = "1.0.1"
 description = "ArcFall installer, updater and uninstaller"
 authors = ["ArcFall contributors"]
 license = "GPL-3.0-or-later"

@@ -1,6 +1,6 @@
 [package]
 name = "arcfall-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "ArcFall shared code: component bootstrap (yt-dlp, Deno, ffmpeg) and Windows identifiers"
 authors = ["ArcFall contributors"]
 license = "GPL-3.0-or-later"

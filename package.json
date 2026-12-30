@@ -1,6 +1,6 @@
 {
   "name": "arcfall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ArcFall — desktop downloader built on yt-dlp (Tauri + React).",
   "type": "module",
   "author": "ArcFall contributors",

@@ -123,9 +123,6 @@ cargo test --workspace   # Rust tests
 
 - **Windows 10/11 only.** There is no macOS or Linux version yet.
 - **The installer is not code-signed**, so Windows shows a warning the first time you run it. The FAQ says what to do.
-- **In 1.0.0 the GitHub links inside the app do not open** (**Idea or Bug?**, **Help → Project Page**, the release notes
-  link in the update window). Fixed in the next release.
-- **Uninstalling leaves an empty `arcfall-uninstall-…` folder in `%TEMP%`.** Harmless; fixed in the next release.
 
 Found something else, or have an idea? [Open an issue](https://github.com/ArcFallApp/ArcFall/issues/new/choose).
 
