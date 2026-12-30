@@ -311,7 +311,7 @@ describe("EmptyHero links", () => {
   it("ends with the credit line, its name linking to the author (default language: Turkish)", () => {
     render(<EmptyHero version="1.1.0" />);
     const last = quiet().lastElementChild as HTMLElement;
-    expect(last.textContent).toBe("mergenworks tarafından Türkiye'de sevgiyle yapıldı ❤️");
+    expect(last.textContent).toBe("Geliştiren: mergenworks");
     expect(last.querySelector("a")?.getAttribute("href")).toBe("https://github.com/mergenworks");
   });
 

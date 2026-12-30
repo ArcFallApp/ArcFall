@@ -22,7 +22,7 @@ const en: Dictionary = {
   "emptyHero.version": "ArcFall Version ",
   "emptyHero.changeLog": "Open Change Log",
   "emptyHero.button": "Idea or Bug?",
-  "credit.madeBy": "Made with ❤️ in Türkiye by {name}",
+  "credit.madeBy": "Made by {name}",
 
   // Get Download Menu Actions
   "gdma.pause": "Pause",
@@ -1003,7 +1003,7 @@ const en: Dictionary = {
   "settings.row.version.title": "Version",
   "settings.row.version.desc": "The installed version and what's new in it.",
   "settings.row.project.title": "Project",
-  "settings.row.project.desc": "Made with ❤️ in Türkiye by mergenworks",
+  "settings.row.project.desc": "Made by mergenworks",
   "settings.row.license.title": "License",
   "settings.row.license.desc": "GPL-3.0-or-later, open source.",
   "settings.option.audioFormat.mp3": "MP3",
@@ -1415,7 +1415,7 @@ const tr: Dictionary = {
   "emptyHero.version": "ArcFall Versiyon ",
   "emptyHero.changeLog": "Değişim Günlüğünü Aç",
   "emptyHero.button": "Fikir mi, Sorun mu?",
-  "credit.madeBy": "{name} tarafından Türkiye'de sevgiyle yapıldı ❤️",
+  "credit.madeBy": "Geliştiren: {name}",
 
   // Get Download Menu Actions
   "gdma.pause": "Durdur",
@@ -2395,7 +2395,7 @@ const tr: Dictionary = {
   "settings.row.version.title": "Sürüm",
   "settings.row.version.desc": "Yüklü sürüm ve yenilikleri.",
   "settings.row.project.title": "Proje",
-  "settings.row.project.desc": "mergenworks tarafından Türkiye'de sevgiyle yapıldı ❤️",
+  "settings.row.project.desc": "Geliştiren: mergenworks",
   "settings.row.license.title": "Lisans",
   "settings.row.license.desc": "GPL-3.0-or-later, açık kaynak.",
   "settings.option.audioFormat.mp3": "MP3",
