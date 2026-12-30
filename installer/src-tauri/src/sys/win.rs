@@ -421,6 +421,9 @@ fn delete_after_exit_command(dir: &Path) -> Command {
     let mut cmd = Command::new(system32.join("cmd.exe"));
     // /s: cmd strips exactly the outer pair of quotes and keeps the inner ones.
     cmd.args(["/s", "/c"]).raw_arg(format!("\"{script}\"")).creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS);
+    // Not our working directory: a relocated uninstaller runs from inside `dir`, and Windows
+    // will not remove a folder that is some process's working directory.
+    cmd.current_dir(&system32);
     cmd
 }
 
@@ -457,6 +460,15 @@ mod tests {
         let script = script.join(" ");
         assert!(script.contains(&format!("\"{}\" -n 6 127.0.0.1", system32.join("PING.EXE").display())), "{script}");
         assert!(script.ends_with(r#"rmdir /s /q "C:\T\x y"""#), "{script}");
+    }
+
+    #[test]
+    fn delete_after_exit_does_not_run_inside_the_folder() {
+        // A relocated uninstaller runs from the folder it deletes; a cmd that inherited that
+        // working directory would empty the folder but could not remove it.
+        let system32 = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32");
+        let cmd = delete_after_exit_command(Path::new(r"C:\T\x y"));
+        assert_eq!(cmd.get_current_dir(), Some(system32.as_path()));
     }
 
     #[test]
