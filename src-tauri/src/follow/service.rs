@@ -747,15 +747,15 @@ mod tests {
         }
     }
 
-    fn service(name: &str) -> (FollowService, Arc<AtomicUsize>) {
-        let d = std::env::temp_dir().join(format!("arcfall-follow-svc-{name}-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&d);
+    /// The folder is returned too: keep it bound for the whole test, it is removed when dropped.
+    fn service(name: &str) -> (FollowService, Arc<AtomicUsize>, crate::test_support::TestDir) {
+        let d = crate::test_support::TestDir::new(&format!("arcfall-follow-svc-{name}"));
         let changes = Arc::new(AtomicUsize::new(0));
         let counter = changes.clone();
         let svc = FollowService::load(d.join("follow.json"), d.join("follow"), Box::new(move || {
             counter.fetch_add(1, Ordering::SeqCst);
         }));
-        (svc, changes)
+        (svc, changes, d)
     }
 
     async fn with_channels(svc: &FollowService, keys: &[&str]) {
@@ -768,7 +768,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_new_video_is_queued_marked_seen_and_badged() {
-        let (svc, changes) = service("new");
+        let (svc, changes, _dir) = service("new");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("v1")]));
@@ -789,7 +789,7 @@ mod tests {
 
     #[tokio::test]
     async fn one_failing_channel_does_not_stop_the_pass() {
-        let (svc, _) = service("onefail");
+        let (svc, _, _dir) = service("onefail");
         with_channels(&svc, &["a", "b"]).await;
         let lister = FakeLister::default();
         lister.set("a", Err(SourceError::Network("ERROR: This channel does not exist.".into())));
@@ -804,7 +804,7 @@ mod tests {
 
     #[tokio::test]
     async fn blocked_stops_the_pass() {
-        let (svc, _) = service("blocked");
+        let (svc, _, _dir) = service("blocked");
         with_channels(&svc, &["a", "b"]).await;
         let lister = FakeLister::default();
         lister.set("a", Err(SourceError::Blocked));
@@ -819,7 +819,7 @@ mod tests {
 
     #[tokio::test]
     async fn after_a_block_the_rest_wait_for_the_next_interval() {
-        let (svc, _) = service("blocked-wait");
+        let (svc, _, _dir) = service("blocked-wait");
         with_channels(&svc, &["a", "b", "c"]).await;
         let lister = FakeLister::default();
         lister.set("a", Err(SourceError::Blocked));
@@ -832,7 +832,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_pass_skips_channels_not_due_or_paused() {
-        let (svc, _) = service("due");
+        let (svc, _, _dir) = service("due");
         with_channels(&svc, &["fresh", "paused", "due"]).await;
         svc.commit(|s| {
             s.channels[0].last_check = Some(4000);
@@ -848,7 +848,7 @@ mod tests {
 
     #[tokio::test]
     async fn live_entry_is_not_marked_seen() {
-        let (svc, _) = service("live");
+        let (svc, _, _dir) = service("live");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("onair")]));
@@ -867,7 +867,7 @@ mod tests {
 
     #[tokio::test]
     async fn deleted_profile_falls_back_to_default() {
-        let (svc, _) = service("profile");
+        let (svc, _, _dir) = service("profile");
         with_channels(&svc, &["a"]).await;
         svc.commit(|s| s.channels[0].profile_id = "gone".into()).await;
         let lister = FakeLister::default();
@@ -883,7 +883,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_start_error_is_a_row_and_still_seen() {
-        let (svc, _) = service("starterr");
+        let (svc, _, _dir) = service("starterr");
         with_channels(&svc, &["a"]).await;
         svc.commit(|s| s.channels[0].profile_id = "default".into()).await;
         let lister = FakeLister::default();
@@ -898,7 +898,7 @@ mod tests {
 
     #[tokio::test]
     async fn resume_holds_then_decide_skip_marks_seen() {
-        let (svc, _) = service("resume");
+        let (svc, _, _dir) = service("resume");
         with_channels(&svc, &["a"]).await;
         svc.pause("a", PauseChoice::Days(1), 1000).await.unwrap();
         assert_eq!(svc.channel("a").await.unwrap().paused, Some(Pause { since: 1000, until: Some(1000 + 86_400) }));
@@ -928,7 +928,7 @@ mod tests {
 
     #[tokio::test]
     async fn decide_download_queues_at_most_30() {
-        let (svc, _) = service("decide");
+        let (svc, _, _dir) = service("decide");
         with_channels(&svc, &["a"]).await;
         svc.resume("a").await;
         let lister = FakeLister::default();
@@ -943,7 +943,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_double_click_queues_a_video_once() {
-        let (svc, _) = service("double");
+        let (svc, _, _dir) = service("double");
         with_channels(&svc, &["a"]).await;
         svc.resume("a").await;
         let lister = FakeLister::default();
@@ -960,7 +960,7 @@ mod tests {
 
     #[tokio::test]
     async fn two_retries_at_once_start_one_download() {
-        let (svc, _) = service("double-retry");
+        let (svc, _, _dir) = service("double-retry");
         with_channels(&svc, &["a"]).await;
         svc.commit(|s| s.channels[0].videos.push(entry_row(&entry("v1"), VideoState::Error("x".into())))).await;
         let starter = FakeStarter::default();
@@ -978,7 +978,7 @@ mod tests {
 
     #[tokio::test]
     async fn add_only_new_marks_the_list_seen_and_queues_nothing() {
-        let (svc, _) = service("addnew");
+        let (svc, _, _dir) = service("addnew");
         let lister = FakeLister::default();
         let starter = FakeStarter::default();
         let key = svc.add(&add_req(OldVideos::OnlyNew), &info(), vec![entry("v1"), entry("v2")], &lister, &starter, 100).await.unwrap();
@@ -998,7 +998,7 @@ mod tests {
 
     #[tokio::test]
     async fn another_address_of_a_followed_channel_finds_it_without_asking() {
-        let (svc, _) = service("aliases");
+        let (svc, _, _dir) = service("aliases");
         let info = ChannelInfo { handle: Some("@Ex".into()), ..info() };
         let key = svc.add(&add_req(OldVideos::OnlyNew), &info, vec![], &FakeLister::default(), &FakeStarter::default(), 100).await.unwrap();
         assert_eq!(svc.channel(&key).await.unwrap().handle.as_deref(), Some("@Ex"));
@@ -1012,7 +1012,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_pause_during_the_check_queues_nothing() {
-        let (svc, _) = service("pause-mid");
+        let (svc, _, _dir) = service("pause-mid");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("v1")]));
@@ -1026,7 +1026,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_profile_change_during_the_check_is_kept() {
-        let (svc, _) = service("profile-mid");
+        let (svc, _, _dir) = service("profile-mid");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("v1")]));
@@ -1054,7 +1054,7 @@ mod tests {
 
     #[tokio::test]
     async fn unfollowing_during_the_check_leaves_no_seen_file() {
-        let (svc, _) = service("remove-mid");
+        let (svc, _, _dir) = service("remove-mid");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("v1")]));
@@ -1065,7 +1065,7 @@ mod tests {
 
     #[tokio::test]
     async fn removing_an_unknown_key_deletes_no_file() {
-        let (svc, _) = service("remove-unknown");
+        let (svc, _, _dir) = service("remove-unknown");
         std::fs::create_dir_all(&svc.seen_dir).unwrap();
         let outside = svc.seen_dir.parent().unwrap().join("victim.txt");
         std::fs::write(&outside, "keep").unwrap();
@@ -1075,7 +1075,7 @@ mod tests {
 
     #[tokio::test]
     async fn add_last5_queues_five_and_all_starts_one_channel_job() {
-        let (svc, _) = service("add5");
+        let (svc, _, _dir) = service("add5");
         let lister = FakeLister::default();
         let starter = FakeStarter::default();
         let list: Vec<Entry> = (0..8).map(|i| entry(&format!("v{i}"))).collect();
@@ -1095,7 +1095,7 @@ mod tests {
 
     #[tokio::test]
     async fn add_rejects_the_201st_channel() {
-        let (svc, _) = service("limit");
+        let (svc, _, _dir) = service("limit");
         svc.commit(|s| s.channels = (0..MAX_CHANNELS).map(|i| channel(&format!("k{i}"))).collect()).await;
         let err = svc.add(&add_req(OldVideos::OnlyNew), &info(), vec![], &FakeLister::default(), &FakeStarter::default(), 100).await.unwrap_err();
         assert_eq!(err, "limit");
@@ -1103,7 +1103,7 @@ mod tests {
 
     #[tokio::test]
     async fn switching_shorts_on_marks_its_current_list_seen() {
-        let (svc, _) = service("shorts");
+        let (svc, _, _dir) = service("shorts");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         *lister.tabs.lock().unwrap() = vec![entry("s1"), entry("s2")];
@@ -1114,7 +1114,7 @@ mod tests {
 
     #[tokio::test]
     async fn download_events_move_the_row() {
-        let (svc, _) = service("events");
+        let (svc, _, _dir) = service("events");
         with_channels(&svc, &["a"]).await;
         let lister = FakeLister::default();
         lister.set("a", Ok(vec![entry("v1")]));
@@ -1131,7 +1131,7 @@ mod tests {
     /// (and job id) is written: the event must not be lost.
     #[tokio::test]
     async fn an_event_before_the_row_is_written_is_kept() {
-        let (svc, _) = service("early");
+        let (svc, _, _dir) = service("early");
         with_channels(&svc, &["a"]).await;
         let mut ch = svc.channel("a").await.unwrap();
         let starter = FakeStarter::default();
@@ -1152,7 +1152,7 @@ mod tests {
     /// still ends as an error, not "Queued" until a restart.
     #[tokio::test]
     async fn a_job_over_before_its_start_returned_is_not_left_queued() {
-        let (svc, _) = service("over-early");
+        let (svc, _, _dir) = service("over-early");
         with_channels(&svc, &["a"]).await;
         let mut ch = svc.channel("a").await.unwrap();
         let starter = FakeStarter::default();

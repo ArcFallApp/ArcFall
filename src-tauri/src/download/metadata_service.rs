@@ -805,8 +805,7 @@ mod tests {
 
     #[test]
     fn a_metadata_request_gets_a_private_copy_of_the_cookie_file() {
-        let dir = std::env::temp_dir().join(format!("arcfall-meta-cookies-{}", uuid::Uuid::new_v4()));
-        std::fs::create_dir_all(&dir).unwrap();
+        let dir = crate::test_support::TestDir::new("arcfall-meta-cookies");
         let user_file = dir.join("cookies.txt");
         std::fs::write(&user_file, "# Netscape HTTP Cookie File\n").unwrap();
         let net = vec![format!("--cookies={}", user_file.display())];

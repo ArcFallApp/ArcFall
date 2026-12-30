@@ -10,6 +10,8 @@ mod settings;
 mod download;
 mod window;
 mod follow;
+#[cfg(test)]
+mod test_support;
 
 use commands::deps_commands::DepsState;
 use deps::gate::DepsGate;

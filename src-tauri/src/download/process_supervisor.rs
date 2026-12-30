@@ -330,8 +330,7 @@ mod tests {
     #[test]
     fn the_spawned_process_gets_a_private_copy_of_the_cookie_file() {
         // yt-dlp writes its jar back to --cookies at exit; the user's own file must never be it.
-        let dir = std::env::temp_dir().join(format!("arcfall-spawn-cookies-{}", uuid::Uuid::new_v4()));
-        std::fs::create_dir_all(&dir).unwrap();
+        let dir = crate::test_support::TestDir::new("arcfall-spawn-cookies");
         let user_file = dir.join("cookies.txt");
         std::fs::write(&user_file, "# Netscape HTTP Cookie File\n").unwrap();
         let mut job = sample_job();

@@ -91,13 +91,9 @@ mod tests {
     use crate::follow::model::tests::channel;
     use crate::follow::model::Interval;
     use std::fs;
-    use std::path::PathBuf;
 
-    fn dir(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("arcfall-follow-{name}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&d);
-        fs::create_dir_all(&d).unwrap();
-        d
+    fn dir(name: &str) -> crate::test_support::TestDir {
+        crate::test_support::TestDir::new(&format!("arcfall-follow-{name}"))
     }
 
     #[test]

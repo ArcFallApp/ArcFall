@@ -349,10 +349,8 @@ mod tests {
         sha
     }
 
-    fn tmp(label: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("arcfall-app-update-{label}-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        dir
+    fn tmp(label: &str) -> crate::test_support::TestDir {
+        crate::test_support::TestDir::new(&format!("arcfall-app-update-{label}"))
     }
 
     fn assets() -> UpdateAssets {
@@ -385,7 +383,6 @@ mod tests {
         let seen = seen.into_inner().unwrap();
         assert_eq!(seen.first(), Some(&UpdateProgress::Downloading { received: 5, total: 22_440_000 }));
         assert_eq!(seen.last(), Some(&UpdateProgress::Verifying));
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[tokio::test]
@@ -531,7 +528,6 @@ mod tests {
         assert_eq!(*holds.lock().unwrap(), vec![true]);
         assert_eq!(spawned.into_inner().unwrap(), Some(dir.join("ArcFall-Setup-1.0.1.exe")));
         assert_eq!(seen.into_inner().unwrap().last(), Some(&UpdateProgress::Restarting));
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[tokio::test]
@@ -594,7 +590,6 @@ mod tests {
     #[test]
     fn leftover_setup_folder_is_removed() {
         let dir = tmp("leftover");
-        std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("ArcFall-Setup-1.0.1.exe"), b"OLD").unwrap();
         remove_leftovers_in(&dir);
         assert!(!dir.exists());

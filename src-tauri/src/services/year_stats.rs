@@ -123,11 +123,8 @@ mod tests {
     use super::*;
     use std::fs;
 
-    fn dir(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("arcfall-year-stats-{name}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&d);
-        fs::create_dir_all(&d).unwrap();
-        d
+    fn dir(name: &str) -> crate::test_support::TestDir {
+        crate::test_support::TestDir::new(&format!("arcfall-year-stats-{name}"))
     }
 
     #[test]
@@ -150,13 +147,15 @@ mod tests {
 
     #[test]
     fn year_stats_missing_file_reads_as_zero() {
-        let s = YearStatsState::new(dir("missing").join("year-stats.json"));
+        let d = dir("missing");
+        let s = YearStatsState::new(d.join("year-stats.json"));
         assert_eq!(s.get(2026), YearTotal::default());
     }
 
     #[test]
     fn year_stats_records_add_up_and_survive_a_restart() {
-        let p = dir("add").join("year-stats.json");
+        let d = dir("add");
+        let p = d.join("year-stats.json");
         let s = YearStatsState::new(p.clone());
         assert!(s.record("a", 2026, 100));
         assert!(s.record("b", 2026, 50));
@@ -166,7 +165,8 @@ mod tests {
 
     #[test]
     fn year_stats_counts_an_id_once() {
-        let s = YearStatsState::new(dir("once").join("year-stats.json"));
+        let d = dir("once");
+        let s = YearStatsState::new(d.join("year-stats.json"));
         assert!(s.record("a", 2026, 100));
         assert!(!s.record("a", 2026, 100));
         assert_eq!(s.get(2026), YearTotal { files: 1, bytes: 100 });
@@ -174,7 +174,8 @@ mod tests {
 
     #[test]
     fn year_stats_a_restarted_id_counts_again() {
-        let s = YearStatsState::new(dir("again").join("year-stats.json"));
+        let d = dir("again");
+        let s = YearStatsState::new(d.join("year-stats.json"));
         assert!(s.record("a", 2026, 100));
         s.forget("a");
         assert!(s.record("a", 2026, 100));
@@ -183,7 +184,8 @@ mod tests {
 
     #[test]
     fn year_stats_rejects_years_out_of_range() {
-        let s = YearStatsState::new(dir("range").join("year-stats.json"));
+        let d = dir("range");
+        let s = YearStatsState::new(d.join("year-stats.json"));
         assert!(!s.record("c", 1999, 1));
         assert!(!s.record("d", 10000, 1));
         assert!(valid_year(2000) && valid_year(9999));
@@ -192,7 +194,8 @@ mod tests {
 
     #[test]
     fn year_stats_broken_file_reads_as_empty_and_is_rewritten() {
-        let p = dir("broken").join("year-stats.json");
+        let d = dir("broken");
+        let p = d.join("year-stats.json");
         fs::write(&p, "{oops").unwrap();
         let s = YearStatsState::new(p.clone());
         assert_eq!(s.get(2026), YearTotal::default());
@@ -205,7 +208,8 @@ mod tests {
 
     #[test]
     fn year_stats_keeps_years_apart() {
-        let s = YearStatsState::new(dir("years").join("year-stats.json"));
+        let d = dir("years");
+        let s = YearStatsState::new(d.join("year-stats.json"));
         assert!(s.record("a", 2026, 1));
         assert!(s.record("b", 2027, 2));
         assert_eq!(s.get(2026), YearTotal { files: 1, bytes: 1 });
