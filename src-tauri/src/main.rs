@@ -35,7 +35,10 @@ fn main() {
     builder
         .plugin(tauri_plugin_clipboard_manager::init())
         // Used from Rust only (path_commands.rs): no opener permission is granted to the webview.
-        .plugin(tauri_plugin_opener::init())
+        // Its page script is left out: it would send every `<a target="_blank">` click to
+        // `open_url`, which the page may not call. Those clicks reach `on_new_window` instead, and
+        // the external link policy.
+        .plugin(tauri_plugin_opener::Builder::new().open_js_links_on_click(false).build())
         // Used from Rust only (window_commands.rs `select_output`): no dialog permission for the page.
         .plugin(tauri_plugin_dialog::init())
         // Used from Rust only (services/os_notify.rs): no notification permission for the page.
