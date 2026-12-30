@@ -298,11 +298,25 @@ describe("EmptyHero centres Türük's letters, not its picture", () => {
   });
 });
 
-describe("EmptyHero info line", () => {
+describe("EmptyHero links", () => {
   afterEach(() => cleanup());
 
-  it("says cards stay until the app closes (default language: Turkish)", () => {
+  it("Idea or bug? opens the new-issue chooser on GitHub", () => {
     const { getByText } = render(<EmptyHero version="1.1.0" />);
-    expect(getByText("Kartlar uygulama kapanana kadar burada kalır.")).toBeTruthy();
+    const link = getByText("Fikir mi, Sorun mu?").closest("a");
+    expect(link?.getAttribute("href")).toBe("https://github.com/ArcFallApp/ArcFall/issues/new/choose");
+    expect(link?.getAttribute("target")).toBe("_blank");
+  });
+
+  it("ends with the credit line, its name linking to the author (default language: Turkish)", () => {
+    render(<EmptyHero version="1.1.0" />);
+    const last = quiet().lastElementChild as HTMLElement;
+    expect(last.textContent).toBe("mergenworks tarafından Türkiye'de ❤️ ile yapıldı");
+    expect(last.querySelector("a")?.getAttribute("href")).toBe("https://github.com/mergenworks");
+  });
+
+  it("no longer says cards stay until the app closes", () => {
+    render(<EmptyHero version="1.1.0" />);
+    expect(quiet().textContent).not.toContain("Kartlar uygulama kapanana kadar");
   });
 });

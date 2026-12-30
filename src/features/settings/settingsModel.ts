@@ -300,6 +300,7 @@ export const ROWS: RowDef[] = [
   row("profiles", "smartMode", 2, "switch", { field: "smartMode" }),
   row("profiles", "urlRules", 2, "custom"),
   row("about", "version", 1, "custom"),
+  row("about", "project", 1, "custom"),
   row("about", "license", 1, "custom")
 ];
 

@@ -272,6 +272,14 @@ describe("About section", () => {
     expect(useWhatsNewStore.getState().open).toBe(true);
   });
 
+  it("credits the author and links to the project page", () => {
+    openAt("about");
+    expect(screen.getByText("mergenworks tarafından Türkiye'de ❤️ ile yapıldı.")).toBeTruthy();
+    const link = screen.getByRole("link", { name: tr["settings.about.openProject"] });
+    expect(link.getAttribute("href")).toBe("https://github.com/ArcFallApp/ArcFall");
+    expect(link.getAttribute("target")).toBe("_blank");
+  });
+
   it("Show license shows the GPL text", () => {
     openAt("about");
     expect(screen.queryByText(/GNU GENERAL PUBLIC LICENSE/)).toBeNull();

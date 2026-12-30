@@ -13,6 +13,8 @@ import { formatYearSummary } from "../../features/decor/yearSummary";
 import { useI18n } from "../../hooks/useI18n";
 import { useWhatsNewStore } from "../../features/whatsNew/useWhatsNewStore";
 import { Lightbulb } from "lucide-react";
+import { PROJECT_LINKS } from "../../config/projectLinks";
+import { Credit } from "./Credit";
 // Start-screen artwork (Blender render: "Türük" in Old Turkic, red hewn stone).
 import heroTuruk from "../../../assets/brand/hero-turuk.webp";
 // Winter: the same stone with a thin snow cap (Blender, assets/decor/KAYNAK.txt), 18 px taller above.
@@ -182,19 +184,23 @@ export function EmptyHero({ version }: Props) {
           transition: quietTransition
         }}
       >
-        <button
-          onClick={() => window.open("https://github.com/sponsors", "_blank")}
+        <a
+          href={PROJECT_LINKS.newIssue}
+          target="_blank"
+          rel="noreferrer"
           className="px-4 py-2 rounded-md border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--bg-deep)] flex items-center gap-2"
         >
           <Lightbulb strokeWidth={2} size={20} />
           {t("emptyHero.button")}
-        </button>
+        </a>
         <div className="text-[15px] font-semibold text-gray-300"> {t("emptyHero.version")} {version || "1.0.0"}</div>
         <button onClick={() => useWhatsNewStore.getState().openAll()} className="text-[10px] font-light text-gray-400 hover:text-gray-200">
           {t("emptyHero.changeLog")}
         </button>
-        {/* Cards live in sessionStorage: a reload keeps them, closing the app clears them. */}
-        <div className="text-[10px] font-light text-gray-500">{t("emptyHero.cardsStay")}</div>
+        <Credit
+          className="text-[11px] font-light text-gray-500"
+          linkClassName="text-gray-400 underline underline-offset-2 hover:text-gray-200"
+        />
       </div>
     </motion.div>
   );

@@ -170,9 +170,46 @@ pub fn is_app_release_notes_url(url: &str) -> bool {
     parts.len() == 3 && parts.iter().all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
 }
 
+/// ArcFall's own pages the app links to: the project page, the new-issue chooser ("Idea or
+/// bug?"), all releases (What's new) and the author's profile (the credit line). Exact match only,
+/// like `INSTALL_GUIDE_URLS`: github.com as a whole stays untrusted.
+pub const APP_PROJECT_URLS: [&str; 4] = [
+    "https://github.com/ArcFallApp/ArcFall",
+    "https://github.com/ArcFallApp/ArcFall/issues/new/choose",
+    "https://github.com/ArcFallApp/ArcFall/releases",
+    "https://github.com/mergenworks",
+];
+
+/// `true` only when `url` parses to exactly one of `APP_PROJECT_URLS`.
+pub fn is_app_project_url(url: &str) -> bool {
+    Url::parse(url).is_ok_and(|parsed| APP_PROJECT_URLS.contains(&parsed.as_str()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn app_project_pages_are_allowed_exactly() {
+        for url in APP_PROJECT_URLS {
+            assert!(is_app_project_url(url), "{url}");
+        }
+        for url in [
+            "http://github.com/ArcFallApp/ArcFall",
+            "https://github.com/ArcFallApp/ArcFall/",
+            "https://github.com/ArcFallApp/ArcFall?x=1",
+            "https://github.com/ArcFallApp/ArcFall#a",
+            "https://github.com/ArcFallApp/ArcFall/issues",
+            "https://github.com/ArcFallApp/ArcFall/releases/../settings",
+            "https://github.com/mergenworks/other",
+            "https://github.com/Other",
+            "https://user@github.com/mergenworks",
+            "https://github.com:444/mergenworks",
+            "https://github.com.evil.com/mergenworks",
+        ] {
+            assert!(!is_app_project_url(url), "{url}");
+        }
+    }
 
     #[test]
     fn app_release_notes_page_is_allowed_exactly() {

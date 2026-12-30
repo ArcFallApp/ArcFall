@@ -105,7 +105,7 @@ export const MENUS: MenuConfig[] = [
       { id: "check-updates", labelKey: "menu.help.checkUpdates", icon: "refresh-cw" },
       { id: "about", labelKey: "menu.help.about", icon: "info" },
       { id: "help-divider-project", separator: true },
-      { id: "project-page", labelKey: "menu.help.projectPage", icon: "external-link", notImplemented: true }
+      { id: "project-page", labelKey: "menu.help.projectPage", icon: "external-link" }
     ]
   }
 ]

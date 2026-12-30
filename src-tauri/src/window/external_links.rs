@@ -3,7 +3,7 @@
 //! trusted-domain allowlist), otherwise it is logged and dropped.
 
 use crate::security::external_link_policy::{
-    assert_allowed_external_url, is_app_release_notes_url, is_install_guide_url,
+    assert_allowed_external_url, is_app_project_url, is_app_release_notes_url, is_install_guide_url,
     load_trusted_external_domains,
 };
 use once_cell::sync::Lazy;
@@ -19,7 +19,7 @@ static TRUSTED_EXTERNAL_DOMAINS: Lazy<Vec<String>> = Lazy::new(load_trusted_exte
 pub fn open_external_with_policy<R: Runtime>(app: &AppHandle<R>, url: &str, source: &str) -> bool {
     let verdict = match assert_allowed_external_url(url, &TRUSTED_EXTERNAL_DOMAINS) {
         // Open the parsed (canonical) form, not the raw string.
-        Err(_) if is_install_guide_url(url) || is_app_release_notes_url(url) => {
+        Err(_) if is_install_guide_url(url) || is_app_release_notes_url(url) || is_app_project_url(url) => {
             Ok(url::Url::parse(url).map(String::from).unwrap_or_default())
         }
         other => other,

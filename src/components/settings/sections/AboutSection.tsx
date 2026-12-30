@@ -1,5 +1,6 @@
 import { useWhatsNewStore } from "../../../features/whatsNew/useWhatsNewStore";
 import licenseText from "../../../../LICENSE?raw";
+import { PROJECT_LINKS } from "../../../config/projectLinks";
 
 type T = (key: string) => string;
 type Rich = (key: string, options?: { values?: Record<string, string | number> }) => string;
@@ -16,6 +17,15 @@ export function VersionInfo({ t, rich }: { t: T; rich: Rich }) {
         {t("settings.about.whatsNew")}
       </button>
     </div>
+  );
+}
+
+/** The project page on GitHub: source, releases and feedback. */
+export function ProjectLink({ t }: { t: T }) {
+  return (
+    <a href={PROJECT_LINKS.repo} target="_blank" rel="noreferrer" className={`${buttonClass} inline-flex items-center`}>
+      {t("settings.about.openProject")}
+    </a>
   );
 }
 

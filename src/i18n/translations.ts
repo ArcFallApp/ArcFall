@@ -22,7 +22,7 @@ const en: Dictionary = {
   "emptyHero.version": "ArcFall Version ",
   "emptyHero.changeLog": "Open Change Log",
   "emptyHero.button": "Idea or Bug?",
-  "emptyHero.cardsStay": "Cards stay here until the app closes.",
+  "credit.madeBy": "Made with ❤️ in Türkiye by {name}",
 
   // Get Download Menu Actions
   "gdma.pause": "Pause",
@@ -596,6 +596,7 @@ const en: Dictionary = {
   "whatsNew.count": "{count} items",
   "whatsNew.done": "Great, let's go",
   "whatsNew.close": "Close",
+  "whatsNew.allReleases": "All releases on GitHub →",
   "appUpdate.kicker": "New version · {date}",
   "appUpdate.title": "ArcFall {version} is ready",
   "appUpdate.current": "You're on {current}. Your downloads and settings stay as they are.",
@@ -1001,6 +1002,8 @@ const en: Dictionary = {
   "settings.profiles.rulesSkipped": "{n} rules skipped",
   "settings.row.version.title": "Version",
   "settings.row.version.desc": "The installed version and what's new in it.",
+  "settings.row.project.title": "Project",
+  "settings.row.project.desc": "Made with ❤️ in Türkiye by mergenworks.",
   "settings.row.license.title": "License",
   "settings.row.license.desc": "GPL-3.0-or-later, open source.",
   "settings.option.audioFormat.mp3": "MP3",
@@ -1258,6 +1261,7 @@ const en: Dictionary = {
   "settings.about.whatsNew": "Show what's new",
   "settings.about.showLicense": "Show license",
   "settings.about.hideLicense": "Hide license",
+  "settings.about.openProject": "Open on GitHub",
   // Special days (calendar decorations). Quotes stay in Turkish in every language.
   "decor.oct29.greet": "Happy Republic Day, 29 October",
   "decor.apr23.greet": "Happy National Sovereignty and Children's Day, 23 April",
@@ -1411,7 +1415,7 @@ const tr: Dictionary = {
   "emptyHero.version": "ArcFall Versiyon ",
   "emptyHero.changeLog": "Değişim Günlüğünü Aç",
   "emptyHero.button": "Fikir mi, Sorun mu?",
-  "emptyHero.cardsStay": "Kartlar uygulama kapanana kadar burada kalır.",
+  "credit.madeBy": "{name} tarafından Türkiye'de ❤️ ile yapıldı",
 
   // Get Download Menu Actions
   "gdma.pause": "Durdur",
@@ -1985,6 +1989,7 @@ const tr: Dictionary = {
   "whatsNew.count": "{count} madde",
   "whatsNew.done": "Harika, başlayalım",
   "whatsNew.close": "Kapat",
+  "whatsNew.allReleases": "Tüm sürümler GitHub'da →",
   "appUpdate.kicker": "Yeni sürüm · {date}",
   "appUpdate.title": "ArcFall {version} hazır",
   "appUpdate.current": "Sen {current} kullanıyorsun. İndirmelerin ve ayarların yerinde kalır.",
@@ -2389,6 +2394,8 @@ const tr: Dictionary = {
   "settings.profiles.rulesSkipped": "{n} kural atlandı",
   "settings.row.version.title": "Sürüm",
   "settings.row.version.desc": "Yüklü sürüm ve yenilikleri.",
+  "settings.row.project.title": "Proje",
+  "settings.row.project.desc": "mergenworks tarafından Türkiye'de ❤️ ile yapıldı.",
   "settings.row.license.title": "Lisans",
   "settings.row.license.desc": "GPL-3.0-or-later, açık kaynak.",
   "settings.option.audioFormat.mp3": "MP3",
@@ -2646,6 +2653,7 @@ const tr: Dictionary = {
   "settings.about.whatsNew": "Yenilikleri göster",
   "settings.about.showLicense": "Lisansı göster",
   "settings.about.hideLicense": "Lisansı gizle",
+  "settings.about.openProject": "GitHub'da aç",
   // Özel günler (takvim süsleri). Alıntılar her dilde Türkçe.
   "decor.oct29.greet": "29 Ekim Cumhuriyet Bayramımız Kutlu Olsun",
   "decor.apr23.greet": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramımız Kutlu Olsun",

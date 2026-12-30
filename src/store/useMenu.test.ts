@@ -56,10 +56,10 @@ describe("Help menu", () => {
     expect(whatsNewItem().badgeKey).toBeUndefined();
   });
 
-  it("offers About, and the project page stays greyed out until the repository exists", () => {
+  it("offers About and the project page", () => {
     const help = useMenuStore.getState().getMenusWithPermissions().find(m => m.key === "help")!;
     expect(help.items.find(i => i.id === "about")?.disabled).toBeFalsy();
-    expect(help.items.find(i => i.id === "project-page")?.disabled).toBe(true);
+    expect(help.items.find(i => i.id === "project-page")?.disabled).toBeFalsy();
   });
 
   it("offers Check for updates right after What's new", () => {

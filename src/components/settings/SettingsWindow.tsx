@@ -30,7 +30,7 @@ import { FileControl, MultiSelectControl, PathControl, SecretControl, SelectCont
 import { ExportProfiles, ImportProfiles, ManageProfiles } from "./sections/ProfilesSection";
 import { UrlRulesPanel } from "./sections/UrlRulesPanel";
 import { ImportPreviewDialog } from "./sections/ImportPreviewDialog";
-import { LicenseButton, LicenseText, VersionInfo } from "./sections/AboutSection";
+import { LicenseButton, LicenseText, ProjectLink, VersionInfo } from "./sections/AboutSection";
 
 interface Props {
   /** The clipboard watcher lives in App's state; the row uses App's own on/off toggle. */
@@ -96,6 +96,8 @@ export function SettingsWindow({ clipboardEnabled, onToggleClipboard }: Props) {
         return <ImportProfiles t={t} />;
       case "version":
         return <VersionInfo t={t} rich={rich} />;
+      case "project":
+        return <ProjectLink t={t} />;
       case "license":
         return <LicenseButton t={t} open={licenseOpen} onToggle={() => setLicenseOpen(o => !o)} />;
     }

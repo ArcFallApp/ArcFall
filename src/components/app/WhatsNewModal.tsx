@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Download, Home, PackageCheck, ShieldCheck, Sparkles, Star, Wrench, X, Zap } from "lucide-react";
 import { useI18n } from "../../hooks/useI18n";
 import { useWhatsNewStore } from "../../features/whatsNew/useWhatsNewStore";
+import { PROJECT_LINKS } from "../../config/projectLinks";
 import { splitHighlights, type HighlightIcon, type LocalizedNotes, type ReleaseNotes } from "../../features/whatsNew/whatsNewModel";
 
 export const ICONS: Record<HighlightIcon, typeof Zap> = {
@@ -134,7 +135,15 @@ export function WhatsNewModal() {
               )}
             </div>
 
-            <div className="flex justify-end px-6 py-4 border-t border-[var(--line)]">
+            <div className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[var(--line)]">
+              <a
+                href={PROJECT_LINKS.releases}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[13px] font-semibold text-[var(--accent-text)] hover:underline"
+              >
+                {t("whatsNew.allReleases")}
+              </a>
               <button
                 type="button"
                 onClick={close}

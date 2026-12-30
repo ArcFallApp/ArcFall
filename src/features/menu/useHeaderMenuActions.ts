@@ -9,6 +9,7 @@ import { useWhatsNewStore } from "../whatsNew/useWhatsNewStore";
 import { useAppUpdateStore } from "../appUpdate/useAppUpdateStore";
 import { useSettingsStore } from "../settings/useSettingsStore";
 import { useStartScheduleStore } from "../startSchedule/useStartScheduleStore";
+import { PROJECT_LINKS } from "../../config/projectLinks";
 
 type PushNotification = (notification: {
   id?: string;
@@ -218,6 +219,10 @@ export const useHeaderMenuActions = ({
         setOpenMenu(null);
       } else if (id === "about") {
         useSettingsStore.getState().openSettings({ section: "about" });
+        setOpenMenu(null);
+      } else if (id === "project-page") {
+        // Opened in the browser by the exact-match allowlist (see config/projectLinks).
+        window.open(PROJECT_LINKS.repo, "_blank");
         setOpenMenu(null);
       } else if (id === "export-profile") {
         useSettingsStore.getState().openSettings({ section: "profiles" });

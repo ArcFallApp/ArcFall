@@ -41,3 +41,29 @@ describe("resume all", () => {
     expect(ipcMock.resumeDownload).toHaveBeenCalledWith({ id: "mine" });
   });
 });
+
+describe("help menu", () => {
+  it("Project Page opens the repository in the browser", () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    const setOpenMenu = vi.fn();
+    const { result } = renderHook(() =>
+      useHeaderMenuActions({
+        items: [],
+        outputDir: "",
+        removeItem: vi.fn(),
+        ignoredIds: { current: new Set<string>() },
+        upsertItem: vi.fn(),
+        notify: vi.fn(),
+        pushNotification: vi.fn(),
+        setOpenMenu,
+        setLanguage: vi.fn(),
+        handleRestartErrors: vi.fn(async () => {}),
+        t: (k: string) => k
+      })
+    );
+    act(() => result.current.handleMenuItemSelect("project-page"));
+    expect(open).toHaveBeenCalledWith("https://github.com/ArcFallApp/ArcFall", "_blank");
+    expect(setOpenMenu).toHaveBeenCalledWith(null);
+    open.mockRestore();
+  });
+});
